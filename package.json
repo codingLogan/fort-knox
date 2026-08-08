@@ -20,5 +20,10 @@
   "scripts": {
     "dev": "npm run dev -w apps/server & npm run dev -w apps/web",
     "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "allowScripts": {
+    "argon2": true,
+    "esbuild": true,
+    "fsevents": true
   }
 }
