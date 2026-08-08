@@ -1,0 +1,24 @@
+{
+  "name": "fort-knox",
+  "private": true,
+  "description": "An exploration of authentication and authorization methods",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/codingLogan/fort-knox.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/codingLogan/fort-knox/issues"
+  },
+  "homepage": "https://github.com/codingLogan/fort-knox#readme",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w apps/server & npm run dev -w apps/web",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
