@@ -250,3 +250,26 @@
   transform: translateY(-1px);
   box-shadow: 0 18px 30px rgba(0, 0, 0, 0.08);
 }
+
+.auth-footer {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  color: var(--text);
+}
+
+.auth-footer a,
+.auth-back {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 700;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.auth-back {
+  color: var(--text-h);
+}
