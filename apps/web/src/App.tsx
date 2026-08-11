@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import { BrowserRouter, Routes, Route, Navigate, Link } from "react-router-dom";
 import "./App.css";
 
@@ -6,17 +6,26 @@ function AuthPage({
   title,
   buttonText,
   footer,
+  onSubmit,
 }: {
   title: string;
   buttonText: string;
   footer?: React.ReactNode;
+  onSubmit?: (data: {
+    email: string;
+    password: string;
+  }) => Promise<void> | void;
 }) {
-  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    console.log(`${title} submitted`, { username, password });
+    const data = { email, password };
+    if (onSubmit) {
+      Promise.resolve(onSubmit(data)).catch((err) => console.error(err));
+    } else {
+      console.log(`${title} submitted`, data);
+    }
   };
 
   return (
@@ -24,14 +33,14 @@ function AuthPage({
       <section className="login-card">
         <h1>{title}</h1>
         <form onSubmit={handleSubmit}>
-          <label htmlFor="username">Username</label>
+          <label htmlFor="email">Email</label>
           <input
-            id="username"
-            name="username"
-            type="text"
-            value={username}
-            onChange={(event) => setUsername(event.target.value)}
-            autoComplete="username"
+            id="email"
+            name="email"
+            type="email"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            autoComplete="email"
             required
           />
 
@@ -70,10 +79,32 @@ function LoginPage() {
 }
 
 function RegisterPage() {
+  const handleRegister = async (data: { email: string; password: string }) => {
+    try {
+      const res = await fetch("/api/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: data.email, password: data.password }),
+      });
+
+      if (!res.ok) {
+        const text = await res.text();
+        console.error("Register failed:", res.status, text);
+        return;
+      }
+
+      const body = await res.json().catch(() => null);
+      console.log("Registered:", body ?? "ok");
+    } catch (err) {
+      console.error("Register error:", err);
+    }
+  };
+
   return (
     <AuthPage
       title="Register"
       buttonText="Submit"
+      onSubmit={handleRegister}
       footer={
         <div className="auth-footer">
           <span>Already have an account?</span>
